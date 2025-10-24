@@ -1,0 +1,45 @@
+.player-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.player-poster {
+  width: 100%;
+  max-width: 960px;
+  height: 540px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  position: relative;
+}
+
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 36px;
+  border: none;
+  cursor: pointer;
+}
+
+.player-video {
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.video-info h2 { margin-top: 12px; }
+.video-info .sub { color: #666; margin-bottom: 12px; }
+
+@media (max-width: 720px) {
+  .player-poster, .player-video { height: 220px; }
+}

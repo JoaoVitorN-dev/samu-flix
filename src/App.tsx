@@ -11,9 +11,10 @@ import {
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import { camera, images, people } from 'ionicons/icons';
-import Tab1 from './pages/Tab1';
-import Tab2 from './pages/Tab2';
-import Tab3 from './pages/Tab3';
+import Tab1 from './pages/gravarVideo';
+import Tab2 from './pages/ultimosVideos';
+import Tab3 from './pages/meusFavoritos';
+import VideoDetail from './pages/videoDetail';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -58,6 +59,9 @@ const App: React.FC = () => (
           <Route exact path="/tab2">
             <Tab2 />
           </Route>
+          <Route exact path="/video/:id">
+            <VideoDetail />
+          </Route>
           <Route path="/tab3">
             <Tab3 />
           </Route>
@@ -68,15 +72,19 @@ const App: React.FC = () => (
         <IonTabBar slot="bottom">
           <IonTabButton tab="tab1" href="/tab1">
             <IonIcon aria-hidden="true" icon={camera} />
-            <IonLabel>Tirar Foto</IonLabel>
+            <IonLabel>Gravar Videos</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab2" href="/tab2">
             <IonIcon aria-hidden="true" icon={images} />
-            <IonLabel>Galeria de Fotos</IonLabel>
+            <IonLabel>Ultimos videos</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab3" href="/tab3">
             <IonIcon aria-hidden="true" icon={people} />
-            <IonLabel>Autores</IonLabel>
+            <IonLabel>Meus Favoritos</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="tab3" href="/tab3">
+            <IonIcon aria-hidden="true" icon={people} />
+            <IonLabel>Minhas mensagens</IonLabel>
           </IonTabButton>
         </IonTabBar>
       </IonTabs>
