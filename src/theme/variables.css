@@ -1,2 +1,175 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
+
+/* YouTube inspired color scheme */
+:root {
+  /** YouTube primary colors **/
+  --ion-color-primary: #ff0000;
+  --ion-color-primary-rgb: 255, 0, 0;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e00000;
+  --ion-color-primary-tint: #ff1a1a;
+
+  /** YouTube secondary/accent **/
+  --ion-color-secondary: #065fd4;
+  --ion-color-secondary-rgb: 6, 95, 212;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0556bb;
+  --ion-color-secondary-tint: #1f6fd8;
+
+  /** success **/
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  /** warning **/
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ac08;
+  --ion-color-warning-tint: #ffca22;
+
+  /** danger **/
+  --ion-color-danger: #ff0000;
+  --ion-color-danger-rgb: 255, 0, 0;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e00000;
+  --ion-color-danger-tint: #ff1a1a;
+
+  /** dark **/
+  --ion-color-dark: #0f0f0f;
+  --ion-color-dark-rgb: 15, 15, 15;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #0d0d0d;
+  --ion-color-dark-tint: #272727;
+
+  /** medium **/
+  --ion-color-medium: #606060;
+  --ion-color-medium-rgb: 96, 96, 96;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #545454;
+  --ion-color-medium-tint: #707070;
+
+  /** light **/
+  --ion-color-light: #f1f1f1;
+  --ion-color-light-rgb: 241, 241, 241;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d4d4d4;
+  --ion-color-light-tint: #f2f2f2;
+
+  /* YouTube specific colors */
+  --youtube-red: #ff0000;
+  --youtube-dark-bg: #0f0f0f;
+  --youtube-hover: #272727;
+  --youtube-border: #303030;
+  --youtube-text-primary: #ffffff;
+  --youtube-text-secondary: #aaaaaa;
+}
+
+/* Dark theme colors (similar to YouTube dark mode) */
+body.dark {
+  --ion-background-color: #0f0f0f;
+  --ion-background-color-rgb: 15, 15, 15;
+  
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  
+  --ion-color-step-50: #1a1a1a;
+  --ion-color-step-100: #262626;
+  --ion-color-step-150: #333333;
+  --ion-color-step-200: #404040;
+  --ion-color-step-250: #4d4d4d;
+  --ion-color-step-300: #595959;
+  --ion-color-step-350: #666666;
+  --ion-color-step-400: #737373;
+  --ion-color-step-450: #808080;
+  --ion-color-step-500: #8c8c8c;
+  --ion-color-step-550: #999999;
+  --ion-color-step-600: #a6a6a6;
+  --ion-color-step-650: #b3b3b3;
+  --ion-color-step-700: #bfbfbf;
+  --ion-color-step-750: #cccccc;
+  --ion-color-step-800: #d9d9d9;
+  --ion-color-step-850: #e6e6e6;
+  --ion-color-step-900: #f2f2f2;
+  --ion-color-step-950: #ffffff;
+  
+  --ion-toolbar-background: #212121;
+  --ion-toolbar-border-color: #303030;
+  
+  --ion-item-background: #0f0f0f;
+  --ion-item-border-color: #303030;
+  
+  --ion-card-background: #212121;
+}
+
+/* Light theme - YouTube light mode inspired */
+body {
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+  
+  --ion-text-color: #0f0f0f;
+  --ion-text-color-rgb: 15, 15, 15;
+  
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-border-color: #e5e5e5;
+  
+  --ion-item-background: #ffffff;
+  --ion-item-border-color: #e5e5e5;
+}
+
+/* Custom YouTube-style components */
+.youtube-header {
+  background: var(--ion-toolbar-background);
+  border-bottom: 1px solid var(--ion-toolbar-border-color);
+}
+
+.youtube-button {
+  --background: var(--youtube-red);
+  --background-hover: #cc0000;
+  --color: white;
+  border-radius: 18px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.youtube-icon-button {
+  --background: transparent;
+  --background-hover: var(--youtube-hover);
+  --color: var(--ion-text-color);
+  border-radius: 50%;
+}
+
+/* YouTube-style tab bar */
+.youtube-tab-bar {
+  --background: var(--ion-toolbar-background);
+  --border: 1px solid var(--ion-toolbar-border-color);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --color: var(--ion-color-medium);
+  --color-selected: var(--youtube-red);
+  font-size: 10px;
+}
+
+ion-tab-button ion-icon {
+  font-size: 24px;
+}
+
+ion-tab-button ion-label {
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 4px;
+}

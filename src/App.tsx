@@ -10,10 +10,11 @@ import {
   setupIonicReact
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { camera, images, people } from 'ionicons/icons';
+import { camera, images, heart, chatbubbles } from 'ionicons/icons';
 import Tab1 from './pages/gravarVideo';
 import Tab2 from './pages/ultimosVideos';
 import Tab3 from './pages/meusFavoritos';
+import Tab4 from './pages/minhasMensagens';
 import VideoDetail from './pages/videoDetail';
 
 /* Core CSS required for Ionic components to work properly */
@@ -45,14 +46,16 @@ import '@ionic/react/css/palettes/dark.system.css';
 
 /* Theme variables */
 import './theme/variables.css';
+import { FavoritesProvider } from './contexts/FavoritesContext';
 
 setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
-    <IonReactRouter>
-      <IonTabs>
-        <IonRouterOutlet>
+    <FavoritesProvider>
+      <IonReactRouter>
+        <IonTabs>
+          <IonRouterOutlet>
           <Route exact path="/tab1">
             <Tab1 />
           </Route>
@@ -65,30 +68,34 @@ const App: React.FC = () => (
           <Route path="/tab3">
             <Tab3 />
           </Route>
+          <Route path="/tab4">
+            <Tab4 />
+          </Route>
           <Route exact path="/">
             <Redirect to="/tab1" />
           </Route>
         </IonRouterOutlet>
-        <IonTabBar slot="bottom">
+        <IonTabBar slot="bottom" className="youtube-tab-bar">
           <IonTabButton tab="tab1" href="/tab1">
             <IonIcon aria-hidden="true" icon={camera} />
-            <IonLabel>Gravar Videos</IonLabel>
+            <IonLabel>Gravar</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab2" href="/tab2">
             <IonIcon aria-hidden="true" icon={images} />
-            <IonLabel>Ultimos videos</IonLabel>
+            <IonLabel>Vídeos</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab3" href="/tab3">
-            <IonIcon aria-hidden="true" icon={people} />
-            <IonLabel>Meus Favoritos</IonLabel>
+            <IonIcon aria-hidden="true" icon={heart} />
+            <IonLabel>Favoritos</IonLabel>
           </IonTabButton>
-          <IonTabButton tab="tab3" href="/tab3">
-            <IonIcon aria-hidden="true" icon={people} />
-            <IonLabel>Minhas mensagens</IonLabel>
+          <IonTabButton tab="tab4" href="/tab4">
+            <IonIcon aria-hidden="true" icon={chatbubbles} />
+            <IonLabel>Mensagens</IonLabel>
           </IonTabButton>
         </IonTabBar>
       </IonTabs>
     </IonReactRouter>
+    </FavoritesProvider>
   </IonApp>
 );
 

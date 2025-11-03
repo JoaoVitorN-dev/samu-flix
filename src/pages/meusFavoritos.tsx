@@ -1,37 +1,44 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
-import ExploreContainer from '../components/ExploreContainer';
 import React from 'react';
 import './meusFavoritos.css';
+import './ultimosVideos.css';
+import { useFavorites } from '../contexts/FavoritesContext';
+import { mockVideos } from '../data/mockVideos';
+import VideoCard from '../components/VideoCard';
 
 const Tab3: React.FC = () => {
-  const autores = [
-    { nome: 'Aluno UCDB', descricao: 'ra55555@ucdb.br' }
-  ];
+  const { favorites } = useFavorites();
+  
+  // Filtrar apenas os vídeos que estão nos favoritos
+  const favoriteVideos = mockVideos.filter(video => favorites.includes(video.id));
 
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Autores</IonTitle>
+          <IonTitle>Meus Favoritos</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
         <IonHeader collapse="condense">
           <IonToolbar>
-            <IonTitle size="large">Autores</IonTitle>
+            <IonTitle size="large">Meus Favoritos</IonTitle>
           </IonToolbar>
         </IonHeader>
-        <div style={{ maxWidth: 400, margin: '32px auto', padding: 16 }}>
-          <h2>Equipe</h2>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            {autores.map((autor, idx) => (
-              <li key={idx} style={{ marginBottom: 24, background: '#075f58ff', borderRadius: 8, padding: 16 }}>
-                <strong>{autor.nome}</strong>
-                <br />
-                <span>{autor.descricao}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="favorites-container">
+          {favoriteVideos.length === 0 ? (
+            <div className="empty-state">
+              <div className="empty-icon">❤️</div>
+              <h2>Nenhum vídeo favorito ainda</h2>
+              <p>Os vídeos que você favoritar aparecerão aqui</p>
+            </div>
+          ) : (
+            <div className="videos-grid youtube-grid">
+              {favoriteVideos.map(video => (
+                <VideoCard key={video.id} video={video} />
+              ))}
+            </div>
+          )}
         </div>
       </IonContent>
     </IonPage>

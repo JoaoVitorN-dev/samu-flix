@@ -46,7 +46,7 @@ const UltimosVideos: React.FC = () => {
           </IonToolbar>
         </IonHeader>
 
-        <div className="videos-grid" style={{ padding: 16, display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'center' }}>
+        <div className="videos-grid youtube-grid">
           {videos.map(video => (
             <VideoCard key={video.id} video={video} onRemove={removerVideo} />
           ))}

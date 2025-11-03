@@ -1,15 +1,19 @@
 import React from 'react';
 import { useParams, useHistory } from 'react-router-dom';
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton } from '@ionic/react';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton, IonIcon } from '@ionic/react';
 import mockVideos from '../data/mockVideos';
 import './videoDetail.css';
 import { Preferences } from '@capacitor/preferences';
+import { useFavorites } from '../contexts/FavoritesContext';
+import { heart, heartOutline } from 'ionicons/icons';
 
 const VideoDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const history = useHistory();
   const [video, setVideo] = React.useState<any | null>(null);
   const [playing, setPlaying] = React.useState(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const favorited = isFavorite(id);
 
   React.useEffect(() => {
     const load = async () => {
@@ -66,6 +70,16 @@ const VideoDetail: React.FC = () => {
         <div className="video-info ion-padding">
           <h2>{video.title}</h2>
           <p className="sub">{video.channel} • {video.views} • {video.publishedAt}</p>
+          <div style={{ marginTop: 16, display: 'flex', gap: 12, alignItems: 'center' }}>
+            <IonButton 
+              onClick={() => toggleFavorite(id)}
+              fill={favorited ? "solid" : "outline"}
+              color={favorited ? "danger" : "medium"}
+            >
+              <IonIcon slot="start" icon={favorited ? heart : heartOutline} />
+              {favorited ? 'Remover dos Favoritos' : 'Adicionar aos Favoritos'}
+            </IonButton>
+          </div>
         </div>
       </IonContent>
     </IonPage>

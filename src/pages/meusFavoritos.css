@@ -1,0 +1,40 @@
+.favorites-container {
+  max-width: 2560px;
+  margin: 0 auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--ion-color-medium);
+}
+
+.empty-icon {
+  font-size: 72px;
+  margin-bottom: 24px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.empty-state h2 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 12px 0;
+  color: var(--ion-text-color);
+}
+
+.empty-state p {
+  font-size: 16px;
+  margin: 0;
+  color: var(--ion-color-medium);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
